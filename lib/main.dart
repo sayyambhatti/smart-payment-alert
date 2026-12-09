@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notification_listener_service/notification_listener_service.dart';
 
 void main() => runApp(const SmartPaymentAlertApp());
 
@@ -15,6 +16,16 @@ class _SmartPaymentAlertAppState extends State<SmartPaymentAlertApp> {
   String t(String en, String ur) => isUrdu ? ur : en;
 
   @override
+void initState() {
+  super.initState();
+
+  NotificationListenerService.isPermissionGranted().then((granted) {
+    if (!granted) {
+      NotificationListenerService.requestPermission();
+    }
+  });
+}
+  
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
