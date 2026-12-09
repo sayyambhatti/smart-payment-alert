@@ -27,7 +27,32 @@ jobs:
 
       - name: Create Android project files
         run: flutter create . --platforms=android
-
+      
+      - name: Add notification listener service
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          marker = "<application"
+          i = s.find(marker)
+          if i < 0:
+              raise Exception("Application tag not found")
+          end = s.find(">", i) + 1
+          service = """
+                  <service android:name="notification.listener.service.NotificationListener"
+                      android:label="notifications"
+                      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.service.notification.NotificationListenerService" />
+                      </intent-filter>
+                  </service>
+          """
+          s = s[:end] + service + s[end:]
+          p.write_text(s)
+          PY
+          
       - name: Get dependencies
         run: flutter pub get
 
