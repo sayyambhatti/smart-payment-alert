@@ -57,7 +57,7 @@ class HomePage extends StatelessWidget {
       textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+          title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
           actions: [
             PopupMenuButton<bool>(
               tooltip: tr('Language', 'زبان'),
